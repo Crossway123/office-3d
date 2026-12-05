@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO金桥 办公室 3D</title>
+<style>
+/* VOICE: calm architectural model, like a physical maquette on a studio table
+   IDEA: the floor plan R=1:75 lifted into a white-and-oak scale model you can drop into
+   PICTURE: full-bleed WebGL model; dollhouse, plan and walk views
+   COLOUR and TYPE: warm paper ground, oak floor, anthracite frames, one blue accent from SEO金桥 #205785; Noto Sans SC
+   LAYOUT: model fills the screen; a slim top bar with views, a room list, help line */
+:root{color-scheme:light dark;--bg:light-dark(#efece6,#16181b);--ink:light-dark(#1d2226,#eef0f2);--panel:light-dark(rgba(255,255,255,.9),rgba(28,31,35,.9));--line:light-dark(#d9d4cb,#33373c);--acc:#205785}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 "Noto Sans SC",system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.bar{position:fixed;left:12px;right:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.bar>*{pointer-events:auto}
+.title{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700;backdrop-filter:blur(8px)}
+.title small{display:block;font-weight:400;font-size:13px;opacity:.7}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;backdrop-filter:blur(8px)}
+button{font:inherit;color:inherit;background:transparent;border:0;border-radius:9px;padding:0 14px;min-height:40px;cursor:pointer}
+button:hover{background:light-dark(#0000000d,#ffffff12)}
+button[aria-pressed=true]{background:var(--acc);color:#fff}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rooms{position:fixed;left:12px;bottom:12px;max-width:calc(100% - 24px);display:flex;gap:6px;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;backdrop-filter:blur(8px)}
+.rooms button{flex:none;white-space:nowrap;font-size:14px}
+.help{position:fixed;right:12px;top:12px;max-width:300px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;backdrop-filter:blur(8px)}
+.pad{position:fixed;right:16px;bottom:72px;display:none;grid-template-columns:repeat(3,48px);gap:6px}
+.pad button{background:var(--panel);border:1px solid var(--line);min-height:48px;padding:0;font-size:18px}
+body.walk .pad{display:grid}
+.lbl{position:fixed;transform:translate(-50%,-50%);font-size:13px;font-weight:600;color:#1d2226;background:rgba(255,255,255,.85);border-radius:6px;padding:2px 7px;white-space:nowrap;pointer-events:none}
+.lbl span{display:block;font-weight:400;font-size:11px;opacity:.65}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:16px}
+@media(max-width:700px){.help{display:none}.title small{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load">正在搭建 3D 模型…</div>
+<div class="bar">
+  <div class="title">SEO金桥 · 办公室 3D 模型<small>按尺寸图 R=1:75 搭建，整层约 12.7 × 15.1 米</small></div>
+  <div class="seg" role="group" aria-label="视角">
+    <button id="v-doll" aria-pressed="true">俯瞰</button>
+    <button id="v-plan" aria-pressed="false">平面</button>
+    <button id="v-walk" aria-pressed="false">走进去</button>
+  </div>
+</div>
+<div class="help" id="help">拖动旋转 · 滚轮/双指缩放 · 右键拖动平移。点下面的房间名可以直接走进去。</div>
+<div class="rooms" id="rooms"></div>
+<div class="pad" aria-label="移动">
+  <span></span><button data-k="f" aria-label="前进">▲</button><span></span>
+  <button data-k="l" aria-label="左转">◀</button><button data-k="b" aria-label="后退">▼</button><button data-k="r" aria-label="右转">▶</button>
+</div>
+<div id="labels"></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+{
+// ---------- plan data (pixels of the 1:75 drawing -> metres) ----------
+const K = 0.0169, OX = 78, OY = 190;           // 1 px ≈ 1.69 cm
+const X = p => (p - OX) * K, Z = p => (p - OY) * K;
+const H = 2.75;                                  // floor-to-ceiling (suspended ceiling)
+// walls: [x1,y1,x2,y2,type]  type: B load-bearing, P existing partition, G new glass partition
+const W = [
+ // outer load-bearing shell
+ [78,190,105,210,'B'],[160,190,370,210,'B'],[410,190,830,210,'B'],
+ [78,210,100,885,'B'],
+ [818,210,830,285,'B'],[818,480,830,550,'B'],[818,665,830,690,'B'],[818,785,830,800,'B'],[818,890,830,900,'B'],[818,1060,830,1085,'B'],
+ [235,1072,300,1085,'B'],[410,1072,545,1085,'B'],[590,1072,605,1085,'B'],[690,1072,695,1085,'B'],[810,1072,830,1085,'B'],
+ // stair / laundry core
+ [100,548,345,563,'B'],[305,563,320,885,'B'],[78,870,250,885,'B'],[235,885,250,1072,'B'],
+ // kitchen + WC partitions
+ [100,405,288,413,'P'],[342,210,350,413,'P'],
+ [178,413,184,548,'P'],[100,481,278,488,'P'],[273,413,281,445,'P'],[273,475,281,512,'P'],[273,542,281,548,'P'],
+ // new glass partitions (offices + rentable unit)
+ [350,405,450,412,'G'],[495,405,598,412,'G'],[598,210,605,412,'G'],
+ [598,480,818,487,'G'],[598,487,605,560,'G'],[598,630,605,675,'G'],[598,668,818,675,'G'],
+ [320,875,355,882,'G'],[405,875,527,882,'G'],[520,882,527,1072,'G'],
+];
+const COLS = [[455,488],[455,792]];             // free-standing columns
+const WIN = [ // windows/glazing: [x1,y1,x2,y2, sill]
+ [105,190,160,210,.9],[370,190,410,210,.9],
+ [818,285,830,480,.6],[818,550,830,665,.6],[818,690,830,785,.6],[818,800,830,890,.6],[818,900,830,1060,.6],
+ [300,1072,410,1085,0],[545,1072,590,1085,.6],[605,1072,690,1085,0],[695,1072,810,1085,.6]];
+const DOORS = [ // glass doors with dark frame: [x,y,len,vertical]
+ [450,405,45,0],[598,412,68,1],[598,560,70,1],[355,875,50,0],[288,405,54,0],[273,445,30,1],[273,512,30,1]];
+const ROOMS = [
+ {zh:'开放办公 / 接待客户', sr:'Otvoreni radni prostor', x:470,y:640, eye:[470,860,-90]},
+ {zh:'前台', sr:'Recepcija', x:690,y:930, eye:[650,1050,-60]},
+ {zh:'办公室 1', sr:'Kancelarija 1', x:715,y:580, eye:[630,600,0]},
+ {zh:'办公室 2', sr:'Kancelarija 2', x:715,y:330, eye:[625,450,-30]},
+ {zh:'办公室 3', sr:'Kancelarija 3', x:470,y:300, eye:[580,390,-150]},
+ {zh:'厨房 / 休息室', sr:'Kuhinja', x:220,y:300, eye:[320,395,-145]},
+ {zh:'卫生间', sr:'WC M / Ž', x:225,y:480, eye:[300,500,180]},
+ {zh:'可出租空间', sr:'Slobodan prostor', x:380,y:975, eye:[380,895,-90]},
+ {zh:'楼梯 / 洗衣间', sr:'Vešeraj', x:210,y:720, eye:null},
+];
+// furniture boxes: [x1,y1,x2,y2,h,kind]
+const F = [
+ [150,265,275,320,.75,'table'],[100,375,285,405,.9,'counter'],
+ [395,250,550,292,.75,'desk'],[395,250,437,360,.75,'desk'],
+ [668,212,748,420,.75,'desk'],
+ [650,530,795,590,.75,'desk'],
+ [415,535,500,745,.75,'desk'],
+ [635,712,775,755,.75,'desk'],
+ [652,820,783,860,.42,'sofa'],[750,930,800,1062,.42,'sofa'],
+ [625,932,710,962,1.05,'reception'],
+];
+const CHAIRS = [[160,250],[200,250],[240,250],[160,335],[200,335],[240,335],[455,240],[515,240],[385,280],[385,330],[540,320],
+ [645,240],[645,300],[645,360],[770,240],[770,300],[770,360],[690,520],[750,520],[670,610],[740,610],
+ [398,565],[398,630],[398,705],[515,565],[515,630],[515,705],[655,700],[725,700],[655,770],[725,770],[645,905]];
+const PLANTS = [[800,690],[780,905],[545,1050],[808,668]];
+
+// ---------- renderer / scene ----------
+const cv = document.getElementById('c');
+const R = new THREE.WebGLRenderer({canvas:cv, antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2)); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+const S = new THREE.Scene();
+const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light';
+S.background = new THREE.Color(dark ? 0x16181b : 0xefece6);
+const cx = (X(830)+X(78))/2, cz = (Z(1085)+Z(190))/2;
+const cam = new THREE.PerspectiveCamera(50, 1, .05, 200);
+const ctl = new OrbitControls(cam, cv); ctl.enableDamping = true; ctl.target.set(cx,0,cz); ctl.maxPolarAngle = 1.45;
+
+// textures (procedural)
+function tex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;if(rep)t.repeat.set(...rep);t.anisotropy=8;return t}
+const oak = tex(512,512,(g,w,h)=>{for(let r=0;r<8;r++){const y=r*h/8,off=(r%2)*w/2;for(let k=-1;k<3;k++){const x=off+k*w/2;const l=172+Math.random()*24;g.fillStyle=`rgb(${l+28},${l},${l-48})`;g.fillRect(x,y,w/2,h/8);for(let i=0;i<14;i++){g.strokeStyle=`rgba(110,80,45,${.05+Math.random()*.08})`;g.beginPath();const yy=y+Math.random()*h/8;g.moveTo(x,yy);g.bezierCurveTo(x+w/6,yy+3,x+w/3,yy-3,x+w/2,yy);g.stroke()}g.strokeStyle='rgba(80,60,40,.35)';g.strokeRect(x,y,w/2,h/8)}}},[6,6]);
+const ceil = tex(256,256,(g,w,h)=>{g.fillStyle='#f4f4f2';g.fillRect(0,0,w,h);g.strokeStyle='#cfcfcb';g.lineWidth=3;g.strokeRect(0,0,w,h);for(let i=0;i<500;i++){g.fillStyle='rgba(0,0,0,.05)';g.fillRect(Math.random()*w,Math.random()*h,1.5,1.5)}},[1,1]);
+ceil.repeat.set(X(830)/0.6, Z(1085)/0.6);
+
+const M = {
+ B: new THREE.MeshStandardMaterial({color:0xf2f1ee, roughness:.92}),
+ P: new THREE.MeshStandardMaterial({color:0xf6f5f2, roughness:.9}),
+ cap: new THREE.MeshStandardMaterial({color:0x3a3d41, roughness:.8}),
+ frame: new THREE.MeshStandardMaterial({color:0x2c2f33, roughness:.45, metalness:.4}),
+ frost: new THREE.MeshPhysicalMaterial({color:0xe9eef0, roughness:.35, transmission:.55, transparent:true, opacity:.55, thickness:.02}),
+ clear: new THREE.MeshPhysicalMaterial({color:0xcfe3ea, roughness:.05, transparent:true, opacity:.22}),
+ floor: new THREE.MeshStandardMaterial({map:oak, roughness:.7, side:THREE.DoubleSide}),
+ ext: new THREE.MeshStandardMaterial({color: dark?0x2a2d31:0xdcd7ce, roughness:1}),
+ ceil: new THREE.MeshStandardMaterial({map:ceil, roughness:.95, side:THREE.DoubleSide}),
+ led: new THREE.MeshStandardMaterial({color:0xffffff, emissive:0xfffdf6, emissiveIntensity:1.2}),
+ desk: new THREE.MeshStandardMaterial({color:0xefe7da, roughness:.6}),
+ deskLeg: new THREE.MeshStandardMaterial({color:0x3a3d41, roughness:.5, metalness:.5}),
+ chair: new THREE.MeshStandardMaterial({color:0x2f3338, roughness:.7}),
+ sofa: new THREE.MeshStandardMaterial({color:0x8d939a, roughness:.95}),
+ rec: new THREE.MeshStandardMaterial({color:0x205785, roughness:.5}),
+ counter: new THREE.MeshStandardMaterial({color:0xd8d3cb, roughness:.4}),
+ leaf: new THREE.MeshStandardMaterial({color:0x4f8a4a, roughness:.8}),
+ pot: new THREE.MeshStandardMaterial({color:0xf2f2f2, roughness:.6}),
+ stair: new THREE.MeshStandardMaterial({color:0xcbc6bd, roughness:.9}),
+};
+const box = (x1,y1,x2,y2,h,mat,y0=0,cast=true)=>{const w=Math.max(.01,X(x2)-X(x1)),d=Math.max(.01,Z(y2)-Z(y1));const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(X(x1)+w/2,y0+h/2,Z(y1)+d/2);m.castShadow=cast;m.receiveShadow=true;S.add(m);return m};
+
+// ground + floor
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(60,60), M.ext); ground.rotation.x=-Math.PI/2; ground.position.set(cx,-.02,cz); ground.receiveShadow=true; S.add(ground);
+const shape = new THREE.Shape([[78,190],[830,190],[830,1085],[235,1085],[235,885],[78,885]].map(([a,b])=>new THREE.Vector2(X(a),Z(b))));
+const fl = new THREE.Mesh(new THREE.ShapeGeometry(shape), M.floor); fl.rotation.x = Math.PI/2; fl.receiveShadow = true; S.add(fl);
+oak.repeat.set(1/2.4,1/2.4); // ShapeGeometry UVs are in metres
+box(100,563,305,870,.01,M.stair,0,false);
+
+// walls
+const wallGroup = new THREE.Group(); S.add(wallGroup);
+const wallH = {B:H, P:H, G:H};
+for (const [x1,y1,x2,y2,t] of W) {
+  if (t==='G') { // glass partition: frame + frosted glass, 1.0 m clear band at eye level? use frosted full height like the video
+    const vert = (y2-y1) > (x2-x1);
+    const g = box(x1,y1,x2,y2,H,M.frost,0,false); wallGroup.add(g);
+    box(x1,y1,x2,y2,.06,M.frame,0); box(x1,y1,x2,y2,.06,M.frame,H-.06);
+    const L = vert ? y2-y1 : x2-x1, n = Math.max(1, Math.round(L*K/1.2));
+    for (let i=0;i<=n;i++){ const p=(vert?y1:x1)+i*L/n; vert?box(x1,p-1.5,x2,p+1.5,H,M.frame):box(p-1.5,y1,p+1.5,y2,H,M.frame); }
+  } else { const m = box(x1,y1,x2,y2,wallH[t],M[t]); wallGroup.add(m); }
+}
+for (const [x,y] of COLS) wallGroup.add(box(x-10,y-10,x+10,y+10,H,M.B));
+for (const [x1,y1,x2,y2,s] of WIN) {
+  if (s>0) wallGroup.add(box(x1,y1,x2,y2,s,M.B));
+  box(x1,y1,x2,y2,H-s-.35,M.clear,s,false); box(x1,y1,x2,y2,.35,M.B,H-.35);
+  box(x1,y1,x2,y2,.05,M.frame,s); box(x1,y1,x2,y2,.05,M.frame,H-.4);
+}
+for (const [x,y,l,v] of DOORS) { // door leaf drawn half-open-free: frame + frosted leaf, top transom wall
+  const t=7, [x1,y1,x2,y2] = v?[x,y,x+t,y+l]:[x,y,x+l,y+t];
+  wallGroup.add(box(x1,y1,x2,y2,H-2.1,M.P,2.1));
+  v?box(x1,y1,x2,y1+2,2.1,M.frame):box(x1,y1,x1+2,y2,2.1,M.frame);
+  v?box(x1,y2-2,x2,y2,2.1,M.frame):box(x2-2,y1,x2,y2,2.1,M.frame);
+}
+
+// furniture
+for (const [x1,y1,x2,y2,h,k] of F) {
+  if (k==='desk'||k==='table'){ box(x1,y1,x2,y2,.04,M.desk,h-.04); for(const [a,b] of [[x1+2,y1+2],[x2-5,y1+2],[x1+2,y2-5],[x2-5,y2-5]]) box(a,b,a+3,b+3,h-.04,M.deskLeg); }
+  else if (k==='sofa'){ box(x1,y1,x2,y2,h,M.sofa); const v=(y2-y1)>(x2-x1); v?box(x2-12,y1,x2,y2,.8,M.sofa):box(x1,y1,x2,y1+12,.8,M.sofa); }
+  else if (k==='reception'){ box(x1,y1,x2,y2,h,M.rec); box(x1-3,y1-3,x2+3,y2+3,.04,M.desk,h); }
+  else box(x1,y1,x2,y2,h,M.counter);
+}
+for (const [x,y] of CHAIRS){ box(x-14,y-14,x+14,y+14,.08,M.chair,.42); box(x-3,y-3,x+3,y+3,.42,M.deskLeg); }
+for (const [x,y] of PLANTS){ const p=box(x-8,y-8,x+8,y+8,.35,M.pot); const s=new THREE.Mesh(new THREE.IcosahedronGeometry(.32,1),M.leaf); s.position.set(X(x),.75,Z(y)); s.castShadow=true; S.add(s); }
+
+// ceiling with LED panels (hidden in dollhouse/plan)
+const ceilGroup = new THREE.Group(); S.add(ceilGroup);
+const cg = new THREE.Mesh(new THREE.ShapeGeometry(shape), M.ceil); cg.rotation.x = Math.PI/2; cg.position.y = H; ceilGroup.add(cg);
+M.ceil.map.repeat.set(1/0.6,1/0.6);
+for (let x=130;x<800;x+=95) for (let y=240;y<1050;y+=110){ const inside = !(x<320 && y>545 && y<885) && !(x<235 && y>885); if(inside){ const m=box(x-17,y-17,x+17,y+17,.02,M.led,H-.03,false); ceilGroup.add(m);} }
+ceilGroup.visible = false;
+
+// lights
+S.add(new THREE.HemisphereLight(0xffffff, 0xcfc6b8, .9));
+const sun = new THREE.DirectionalLight(0xfff4e6, 1.4); sun.position.set(cx+8,14,cz+6); sun.target.position.set(cx,0,cz); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12}); S.add(sun,sun.target);
+const inner = new THREE.PointLight(0xfffaf0, 0, 0, 1.5); S.add(inner);
+
+// room labels (HTML)
+const labWrap = document.getElementById('labels');
+const labs = ROOMS.map(r=>{const d=document.createElement('div');d.className='lbl';d.innerHTML='';d.append(r.zh);const s=document.createElement('span');s.textContent=r.sr;d.append(s);labWrap.append(d);return {el:d,p:new THREE.Vector3(X(r.x),1.2,Z(r.y))}});
+
+// ---------- views ----------
+let mode='doll'; const keys={}; let yaw=0, pitch=0;
+const setPressed = id => ['v-doll','v-plan','v-walk'].forEach(b=>document.getElementById(b).setAttribute('aria-pressed', b===id));
+function dollhouse(){ mode='doll'; document.body.classList.remove('walk'); setPressed('v-doll'); ceilGroup.visible=false; labWrap.style.display=''; ctl.enabled=true; inner.intensity=0;
+  tween(new THREE.Vector3(cx+9,15,cz+13), new THREE.Vector3(cx,0,cz)); help('拖动旋转 · 滚轮/双指缩放 · 右键拖动平移。点下面的房间名可以直接走进去。'); }
+function plan(){ mode='plan'; document.body.classList.remove('walk'); setPressed('v-plan'); ceilGroup.visible=false; labWrap.style.display=''; ctl.enabled=true; inner.intensity=0;
+  tween(new THREE.Vector3(cx,24,cz+.01), new THREE.Vector3(cx,0,cz)); help('平面视图：墙体按图纸位置。深灰为承重墙，白色为原有隔墙，黑框磨砂玻璃为新做隔断。'); }
+function walk(eye){ mode='walk'; document.body.classList.add('walk'); setPressed('v-walk'); ceilGroup.visible=true; labWrap.style.display='none'; ctl.enabled=false; inner.intensity=12;
+  const [x,y,deg] = eye || ROOMS[0].eye; yaw = deg*Math.PI/180; pitch=-.05;
+  const to = new THREE.Vector3(X(x),1.6,Z(y)); tween(to, to.clone().add(dirVec()), ()=>{});
+  help('走进去：W/S 或 ↑↓ 前后走，A/D 或 ←→ 转身，拖动画面看四周。手机用右下角按钮。'); }
+function help(t){ document.getElementById('help').textContent=t; }
+const dirVec = ()=> new THREE.Vector3(Math.cos(pitch)*Math.cos(yaw), Math.sin(pitch), Math.cos(pitch)*Math.sin(yaw));
+let tw=null;
+function tween(pos, tgt){ tw={p0:cam.position.clone(), t0:ctl.target.clone(), p1:pos, t1:tgt, s:performance.now()}; }
+document.getElementById('v-doll').onclick=dollhouse; document.getElementById('v-plan').onclick=plan; document.getElementById('v-walk').onclick=()=>walk();
+document.getElementById('rooms').innerHTML = ROOMS.filter(r=>r.eye).map((r,i)=>`<button data-i="${i}">${r.zh}</button>`).join('');
+document.getElementById('rooms').onclick = e=>{const b=e.target.closest('button'); if(b) walk(ROOMS.filter(r=>r.eye)[+b.dataset.i].eye);};
+
+// walk controls
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true}); addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+for (const b of document.querySelectorAll('.pad button')){ const k=b.dataset.k; const on=e=>{e.preventDefault();keys['pad'+k]=true}, off=()=>{keys['pad'+k]=false};
+  b.addEventListener('pointerdown',on); b.addEventListener('pointerup',off); b.addEventListener('pointerleave',off); }
+let drag=null;
+cv.addEventListener('pointerdown',e=>{ if(mode==='walk'){drag={x:e.clientX,y:e.clientY}; cv.setPointerCapture(e.pointerId);} });
+cv.addEventListener('pointermove',e=>{ if(mode==='walk'&&drag){ yaw+=(e.clientX-drag.x)*.004; pitch=Math.max(-1.2,Math.min(1.2,pitch-(e.clientY-drag.y)*.004)); drag={x:e.clientX,y:e.clientY}; } });
+cv.addEventListener('pointerup',()=>drag=null);
+// collision: sample walls as AABBs in metres
+const solid = [...W.filter(w=>w[4]!=='G'||true), ...COLS.map(([x,y])=>[x-10,y-10,x+10,y+10]), ...F].map(([x1,y1,x2,y2])=>[X(x1)-.25,Z(y1)-.25,X(x2)+.25,Z(y2)+.25]);
+const doorGaps = DOORS.map(([x,y,l,v])=> v?[X(x)-.4,Z(y),X(x+7)+.4,Z(y+l)]:[X(x),Z(y)-.4,X(x+l),Z(y+7)+.4]);
+const blocked=(x,z)=> solid.some(([a,b,c,d])=>x>a&&x<c&&z>b&&z<d) && !doorGaps.some(([a,b,c,d])=>x>a&&x<c&&z>b&&z<d);
+
+// ---------- loop ----------
+function resize(){ const w=innerWidth,h=innerHeight; R.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize();
+cam.position.set(cx+9,15,cz+13);
+let last=performance.now(); const v=new THREE.Vector3();
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  if (tw){ const k=Math.min(1,(now-tw.s)/900), e=k<.5?2*k*k:1-(-2*k+2)**2/2; cam.position.lerpVectors(tw.p0,tw.p1,e); ctl.target.lerpVectors(tw.t0,tw.t1,e); if(k>=1)tw=null; if(mode==='walk') cam.lookAt(ctl.target); }
+  if (mode==='walk' && !tw){
+    const turn=(keys.a||keys.arrowleft||keys.padl?-1:0)+(keys.d||keys.arrowright||keys.padr?1:0); yaw+=turn*1.6*dt;
+    const mv=(keys.w||keys.arrowup||keys.padf?1:0)-(keys.s||keys.arrowdown||keys.padb?1:0);
+    if (mv){ const nx=cam.position.x+Math.cos(yaw)*mv*1.4*dt, nz=cam.position.z+Math.sin(yaw)*mv*1.4*dt;
+      if(!blocked(nx,cam.position.z)) cam.position.x=nx; if(!blocked(cam.position.x,nz)) cam.position.z=nz; }
+    cam.lookAt(v.copy(cam.position).add(dirVec())); inner.position.set(cam.position.x,2.4,cam.position.z);
+  } else if (!tw) ctl.update();
+  if (mode!=='walk') for (const l of labs){ v.copy(l.p).project(cam); const vis=v.z<1; l.el.style.display=vis?'':'none'; l.el.style.left=((v.x+1)/2*innerWidth)+'px'; l.el.style.top=((1-v.y)/2*innerHeight)+'px'; }
+  R.render(S,cam); requestAnimationFrame(frame);
+}
+document.getElementById('load').remove();
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
