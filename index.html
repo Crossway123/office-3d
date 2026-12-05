@@ -68,7 +68,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 {
-const G = {"walls":[[2.8511,14.9477,3.6322,15.1985,"B"],[3.2004,0.0,4.8005,0.019,"B"],[3.2004,0.019,4.8005,0.2508,"B"],[0.0,6.0578,0.3016,6.3594,"B"],[2.5495,10.0583,2.8511,10.3567,"B"],[0.0,10.0583,0.3016,10.3567,"B"],[0.0,10.3567,0.2508,11.7569,"B"],[0.0,4.8672,0.3016,5.1657,"B"],[4.3656,0.2508,4.483,3.6766,"P"],[1.5494,4.7434,1.67,4.8672,"P"],[1.5494,3.7941,1.67,3.9433,"P"],[3.2448,5.934,3.3655,6.0578,"P"],[1.5494,5.934,1.67,6.0578,"P"],[1.5494,4.9879,1.67,5.1339,"P"],[3.2448,4.7434,3.3655,4.8672,"P"],[0.3016,4.8672,3.3655,4.9879,"P"],[3.2448,4.9879,3.3655,5.1339,"P"],[0.2508,3.6766,3.3655,3.7941,"P"],[3.2448,3.7941,3.3655,3.9433,"P"],[7.3818,11.6362,7.4993,14.9477,"G"],[8.6994,8.0358,12.449,8.1565,"G"],[8.6994,4.864,12.4014,4.9847,"G"],[8.6994,0.2508,8.82,3.7941,"G"],[7.0421,3.6766,8.6994,3.7941,"G"],[4.3656,3.6766,6.1435,3.7941,"G"],[2.5495,11.7569,2.8003,14.9001,"B"],[12.4014,10.0551,12.6998,10.3535,"B"],[6.2007,10.0583,6.4991,10.3567,"B"],[3.702,6.3086,3.9497,11.7569,"B"],[2.5495,6.0578,2.8511,6.3594,"B"],[0.3016,6.0578,2.5495,6.3086,"B"],[2.8511,6.0578,4.483,6.3086,"B"],[6.2007,4.8672,6.4991,5.1657,"B"],[12.4014,4.864,12.6998,5.1625,"B"],[12.4014,0.0,12.6998,0.3016,"B"],[5.6006,0.0,6.2007,0.2508,"B"],[6.2007,0.0,6.4991,0.3016,"B"],[6.4991,0.0,12.4014,0.2508,"B"],[12.449,3.4988,12.6998,4.864,"B"],[12.449,5.1625,12.6998,6.0356,"B"],[12.449,8.0358,12.6998,9.055,"B"],[12.449,10.3535,12.6998,11.8966,"B"],[12.4014,14.9001,12.6998,15.1985,"B"],[6.4991,14.9477,7.8009,15.1985,"B"],[6.2007,14.9001,6.4991,15.1985,"B"],[5.6292,14.9477,6.2007,15.1985,"B"],[2.5495,14.9001,2.8511,15.1985,"B"],[1.1017,0.0,3.2004,0.2508,"B"],[0.0,6.3594,0.2508,10.0583,"B"],[0.0,0.3016,0.2508,4.8672,"B"],[0.0,5.1657,0.2508,5.4228,"B"],[0.0,5.4228,0.2508,5.788,"B"],[0.0,5.788,0.2508,6.0578,"B"],[2.4003,11.5061,3.702,11.7569,"B"],[5.4705,11.6362,7.3818,11.7569,"G"],[3.9497,11.6362,4.5815,11.7569,"G"],[12.449,0.3016,12.6998,1.5018,"B"],[12.449,13.8968,12.6998,14.9001,"B"],[0.0,0.0,0.3016,0.3016,"B"],[8.6994,4.9847,8.82,7.0357,"G"]],"glazing":[[0.3016,0.0,1.1017,0.2508,0.9,"w"],[4.8005,0.0,5.6006,0.2508,0.9,"w"],[12.449,1.5018,12.6998,3.4988,0.6,"w"],[12.449,6.0356,12.6998,8.0358,0.6,"w"],[12.449,9.055,12.6998,10.0551,0.6,"w"],[12.449,11.8966,12.6998,13.8968,0.6,"w"],[3.6322,14.9477,5.6292,15.1985,0,"door2"],[7.8009,14.9477,8.8809,15.1985,0,"shop"],[8.8809,14.9477,10.3202,15.1985,0,"door2"],[10.3202,14.9477,12.4014,15.1985,0,"shop"],[0.2508,11.5061,2.4003,11.7569,0,"shop"]],"doors":[[6.1435,3.6766,7.0421,3.7941,"x"],[3.3655,3.6766,4.3656,3.7941,"x"],[8.6994,3.7941,8.82,4.864,"z"],[8.6994,7.0357,8.82,8.0358,"z"],[1.5494,3.9433,1.67,4.7434,"z"],[1.5494,5.1339,1.67,5.934,"z"],[3.2448,3.9433,3.3655,4.7434,"z"],[3.2448,5.1339,3.3655,5.934,"z"],[4.5815,11.6362,5.4705,11.7569,"x"]],"cols":[[6.2007,4.8672,6.4991,5.1657],[6.2007,10.0583,6.4991,10.3567]],"chairs":[[11.4505,7.2992,0],[5.326,7.5897,1],[6.4452,0.8747,2],[5.326,6.3912,1],[7.3754,7.5897,3],[1.4906,1.2874,2],[2.1907,2.1875,0],[5.326,8.7899,1],[5.1101,1.4875,1],[7.3754,6.3912,3],[2.1907,1.2874,2],[9.709,9.582,0],[10.9076,9.582,0],[10.2504,5.4847,2],[11.1743,8.6216,2],[11.66,3.2496,3],[5.1101,2.4495,1],[7.3484,0.8747,2],[9.609,3.2496,1],[11.66,0.8493,3],[9.609,0.8493,1],[9.6074,12.1696,2],[9.9741,8.6216,2],[11.66,2.0494,3],[1.4906,2.1875,0],[2.8876,1.3128,2],[11.4505,5.4847,2],[2.8876,2.1621,0],[9.9725,6.6166,0],[7.3754,8.7899,3],[9.609,2.0494,1]],"desks":[[9.9344,0.2508,10.6361,1.451],[5.6514,6.9913,6.3499,8.1914],[5.6514,5.7911,6.3499,6.9913],[10.8488,5.8102,12.049,6.5118],[10.852,6.5118,12.0521,7.2103],[6.3499,8.1914,7.0516,9.3915],[9.9344,2.6511,10.6361,3.8512],[6.3499,5.7911,7.0516,6.9913],[10.6361,2.6511,11.3346,3.8512],[9.6487,5.8102,10.8488,6.5118],[10.6361,1.451,11.3346,2.6511],[10.5758,8.947,11.7759,9.5471],[6.3499,6.9913,7.0516,8.1914],[9.9344,1.451,10.6361,2.6511],[9.3757,8.947,10.5758,9.5471],[5.6514,8.1914,6.3499,9.3915],[10.6361,0.2508,11.3346,1.451],[5.9848,1.0509,7.8993,1.7494],[5.2831,1.0509,5.9848,2.8765]],"table":[[1.0922,1.3367,3.2607,2.1367]],"sofas":[[9.817,10.6869,11.8648,11.5886,"n"],[11.3378,12.5824,12.2363,14.6302,"w"]],"lounge":[[7.4199,2.8956,8.1692,3.648,2],[7.8834,2.0637,8.5597,2.7368,1]],"rounds":[[10.5599,13.827,10.9123,14.1794],[12.0013,11.0838,12.3538,11.4362],[9.1407,11.0933,9.4931,11.4457],[10.457,13.5068,10.9356,13.933],[11.8953,10.7605,12.3739,11.1867],[9.0346,10.7732,9.5132,11.1994],[7.4294,2.4701,7.7818,2.8225]],"reception":[[9.1947,12.6078,10.6266,13.1062]],"counter":[[0.2508,3.0914,3.3909,3.6766]],"fixtures":{"sink":[[0.9747,3.1242,1.4541,3.6036],[2.0637,5.026,2.5368,5.3752],[2.0637,3.8322,2.5368,4.1846]],"hob":[[2.3145,3.1242,2.613,3.6258]],"wc":[[0.5413,5.4197,0.7477,5.788],[0.5413,4.229,0.7477,4.5973]]},"plants":[[7.8552,14.6289],[12.1749,8.4465],[11.831,12.1241]],"stairs":{"left":[0.3016,6.3594,1.4002,10.3567],"right":[1.4002,6.3594,2.5495,10.3567],"landing_z":7.5564},"dims":[[6.5063,4.6026,"HODNIK1"],[3.9155,4.9455,"HODNIK2"],[5.3103,3.1624,"165,8"],[6.5912,3.1783,"90"],[7.8661,3.1624,"165,8"],[6.5929,2.7782,"421,7"],[7.1184,1.9636,"342,5"],[7.1438,3.7401,"12"],[8.7565,1.6035,"12"],[10.5124,2.8703,"363"],[11.1411,2.5541,"461,5"],[9.0678,4.3337,"107"],[8.4201,4.3321,"106,9"],[8.4392,4.9275,"12"],[8.4201,6.4498,"317,5"],[8.4392,8.0993,"12"],[10.5759,7.7058,"375"],[10.7855,5.5246,"375"],[9.7758,4.9275,"12"],[4.2671,11.3792,"65"],[5.026,11.3792,"90"],[6.4866,11.3792,"200"],[5.7246,11.0871,"355"],[6.8358,13.3537,"320"],[6.839,11.6934,"12"],[7.4358,12.2904,"12"],[8.0804,13.2934,"332"],[9.0519,2.0239,"354,5"]],"outline":[[0.0,0.0],[12.6998,0.0],[12.6998,15.1985],[2.5495,15.1985],[2.5495,11.7569],[0.0,11.7569]],"size":[12.6998,15.1985]};
+const G = {"walls":[[2.8511,14.9477,3.6322,15.1985,"B"],[3.2004,0.0,4.8005,0.019,"B"],[3.2004,0.019,4.8005,0.2508,"B"],[0.0,6.0578,0.3016,6.3594,"B"],[2.5495,10.0583,2.8511,10.3567,"B"],[0.0,10.0583,0.3016,10.3567,"B"],[0.0,10.3567,0.2508,11.7569,"B"],[0.0,4.8672,0.3016,5.1657,"B"],[4.3656,0.2508,4.483,3.6766,"P"],[1.5494,4.7434,1.67,4.8672,"P"],[1.5494,3.7941,1.67,3.9433,"P"],[3.2448,5.934,3.3655,6.0578,"P"],[1.5494,5.934,1.67,6.0578,"P"],[1.5494,4.9879,1.67,5.1339,"P"],[3.2448,4.7434,3.3655,4.8672,"P"],[0.3016,4.8672,3.3655,4.9879,"P"],[3.2448,4.9879,3.3655,5.1339,"P"],[0.2508,3.6766,3.3655,3.7941,"P"],[3.2448,3.7941,3.3655,3.9433,"P"],[7.3818,11.6362,7.4993,14.9477,"G"],[8.6994,8.0358,12.449,8.1565,"G"],[8.6994,4.864,12.4014,4.9847,"G"],[8.6994,0.2508,8.82,3.7941,"G"],[7.0421,3.6766,8.6994,3.7941,"G"],[4.3656,3.6766,6.1435,3.7941,"G"],[2.5495,11.7569,2.8003,14.9001,"B"],[12.4014,10.0551,12.6998,10.3535,"B"],[6.2007,10.0583,6.4991,10.3567,"B"],[3.702,6.3086,3.9497,11.7569,"B"],[2.5495,6.0578,2.8511,6.3594,"B"],[0.3016,6.0578,2.5495,6.3086,"B"],[2.8511,6.0578,4.483,6.3086,"B"],[6.2007,4.8672,6.4991,5.1657,"B"],[12.4014,4.864,12.6998,5.1625,"B"],[12.4014,0.0,12.6998,0.3016,"B"],[5.6006,0.0,6.2007,0.2508,"B"],[6.2007,0.0,6.4991,0.3016,"B"],[6.4991,0.0,12.4014,0.2508,"B"],[12.449,3.4988,12.6998,4.864,"B"],[12.449,5.1625,12.6998,6.0356,"B"],[12.449,8.0358,12.6998,9.055,"B"],[12.449,10.3535,12.6998,11.8966,"B"],[12.4014,14.9001,12.6998,15.1985,"B"],[6.4991,14.9477,7.8009,15.1985,"B"],[6.2007,14.9001,6.4991,15.1985,"B"],[5.6292,14.9477,6.2007,15.1985,"B"],[2.5495,14.9001,2.8511,15.1985,"B"],[1.1017,0.0,3.2004,0.2508,"B"],[0.0,6.3594,0.2508,10.0583,"B"],[0.0,0.3016,0.2508,4.8672,"B"],[0.0,5.1657,0.2508,5.4228,"B"],[0.0,5.4228,0.2508,5.788,"B"],[0.0,5.788,0.2508,6.0578,"B"],[2.4003,11.5061,3.702,11.7569,"B"],[5.4705,11.6362,7.3818,11.7569,"G"],[3.9497,11.6362,4.5815,11.7569,"G"],[12.449,0.3016,12.6998,1.5018,"B"],[12.449,13.8968,12.6998,14.9001,"B"],[0.0,0.0,0.3016,0.3016,"B"],[8.6994,4.9847,8.82,7.0357,"G"]],"glazing":[[0.3016,0.0,1.1017,0.2508,0.9,"w"],[4.8005,0.0,5.6006,0.2508,0.9,"w"],[12.449,1.5018,12.6998,3.4988,0.6,"w"],[12.449,6.0356,12.6998,8.0358,0.6,"w"],[12.449,9.055,12.6998,10.0551,0.6,"w"],[12.449,11.8966,12.6998,13.8968,0.6,"w"],[3.6322,14.9477,5.6292,15.1985,0,"door2"],[7.8009,14.9477,8.8809,15.1985,0,"shop"],[8.8809,14.9477,10.3202,15.1985,0,"door2"],[10.3202,14.9477,12.4014,15.1985,0,"shop"],[0.2508,11.5061,2.4003,11.7569,0,"shop"]],"doors":[[6.1435,3.6766,7.0421,3.7941,"x"],[3.3655,3.6766,4.3656,3.7941,"x"],[8.6994,3.7941,8.82,4.864,"z"],[8.6994,7.0357,8.82,8.0358,"z"],[1.5494,3.9433,1.67,4.7434,"z"],[1.5494,5.1339,1.67,5.934,"z"],[3.2448,3.9433,3.3655,4.7434,"z"],[3.2448,5.1339,3.3655,5.934,"z"],[4.5815,11.6362,5.4705,11.7569,"x"]],"cols":[[6.2007,4.8672,6.4991,5.1657],[6.2007,10.0583,6.4991,10.3567]],"chairs":[[11.4505,7.2992,0],[6.4452,0.8747,2],[1.4906,1.2874,2],[2.1907,2.1875,0],[5.1101,1.4875,1],[2.1907,1.2874,2],[9.709,9.582,0],[10.9076,9.582,0],[10.2504,5.4847,2],[11.1743,8.6216,2],[11.66,3.2496,3],[5.1101,2.4495,1],[7.3484,0.8747,2],[9.609,3.2496,1],[11.66,0.8493,3],[9.609,0.8493,1],[9.6074,12.1696,2],[9.9741,8.6216,2],[11.66,2.0494,3],[1.4906,2.1875,0],[2.8876,1.3128,2],[11.4505,5.4847,2],[2.8876,2.1621,0],[9.9725,6.6166,0],[9.609,2.0494,1],[5.3315,6.0919,1],[5.3315,7.0919,1],[5.3315,8.0919,1],[5.3315,9.0919,1],[7.3715,6.0919,3],[7.3715,7.0919,3],[7.3715,8.0919,3],[7.3715,9.0919,3]],"desks":[[9.9344,0.2508,10.6361,1.451],[10.8488,5.8102,12.049,6.5118],[10.852,6.5118,12.0521,7.2103],[9.9344,2.6511,10.6361,3.8512],[10.6361,2.6511,11.3346,3.8512],[9.6487,5.8102,10.8488,6.5118],[10.6361,1.451,11.3346,2.6511],[10.5758,8.947,11.7759,9.5471],[9.9344,1.451,10.6361,2.6511],[9.3757,8.947,10.5758,9.5471],[10.6361,0.2508,11.3346,1.451],[5.9848,1.0509,7.8993,1.7494],[5.2831,1.0509,5.9848,2.8765],[5.7515,5.5919,6.3515,7.5919],[5.7515,7.5919,6.3515,9.5919],[6.3515,5.5919,6.9515,7.5919],[6.3515,7.5919,6.9515,9.5919]],"table":[[1.0922,1.3367,3.2607,2.1367]],"sofas":[[9.817,10.6869,11.8648,11.5886,"n"],[11.3378,12.5824,12.2363,14.6302,"w"]],"lounge":[[7.4199,2.8956,8.1692,3.648,2],[7.8834,2.0637,8.5597,2.7368,1]],"rounds":[[10.5599,13.827,10.9123,14.1794],[12.0013,11.0838,12.3538,11.4362],[9.1407,11.0933,9.4931,11.4457],[10.457,13.5068,10.9356,13.933],[11.8953,10.7605,12.3739,11.1867],[9.0346,10.7732,9.5132,11.1994],[7.4294,2.4701,7.7818,2.8225]],"reception":[[9.1947,12.6078,10.6266,13.1062]],"counter":[[0.2508,3.0914,3.3909,3.6766]],"fixtures":{"sink":[[0.9747,3.1242,1.4541,3.6036],[2.0637,5.026,2.5368,5.3752],[2.0637,3.8322,2.5368,4.1846]],"hob":[[2.3145,3.1242,2.613,3.6258]],"wc":[[0.5413,5.4197,0.7477,5.788],[0.5413,4.229,0.7477,4.5973]]},"plants":[[7.8552,14.6289],[12.1749,8.4465],[11.831,12.1241]],"stairs":{"left":[0.3016,6.3594,1.4002,10.3567],"right":[1.4002,6.3594,2.5495,10.3567],"landing_z":7.5564},"dims":[[6.5063,4.6026,"HODNIK1"],[3.9155,4.9455,"HODNIK2"],[5.3103,3.1624,"165,8"],[6.5912,3.1783,"90"],[7.8661,3.1624,"165,8"],[6.5929,2.7782,"421,7"],[7.1184,1.9636,"342,5"],[7.1438,3.7401,"12"],[8.7565,1.6035,"12"],[10.5124,2.8703,"363"],[11.1411,2.5541,"461,5"],[9.0678,4.3337,"107"],[8.4201,4.3321,"106,9"],[8.4392,4.9275,"12"],[8.4201,6.4498,"317,5"],[8.4392,8.0993,"12"],[10.5759,7.7058,"375"],[10.7855,5.5246,"375"],[9.7758,4.9275,"12"],[4.2671,11.3792,"65"],[5.026,11.3792,"90"],[6.4866,11.3792,"200"],[5.7246,11.0871,"355"],[6.8358,13.3537,"320"],[6.839,11.6934,"12"],[7.4358,12.2904,"12"],[8.0804,13.2934,"332"],[9.0519,2.0239,"354,5"]],"outline":[[0.0,0.0],[12.6998,0.0],[12.6998,15.1985],[2.5495,15.1985],[2.5495,11.7569],[0.0,11.7569]],"size":[12.6998,15.1985]};
 const H = 2.75;
 const pt = (x,y)=>[(x-54.84)*0.026458,(y-124.76)*0.026458];   // drawing points -> metres
 const ROOMS = [
@@ -87,7 +87,7 @@ const ROOMS = [
 const cv=document.getElementById('c');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2)); R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap;
-R.outputColorSpace=THREE.SRGBColorSpace; R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=1.0;
+R.outputColorSpace=THREE.SRGBColorSpace; R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=1.08;
 const S=new THREE.Scene();
 const dark=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
 S.background=new THREE.Color(dark?0x16181b:0xece8e1);
@@ -109,19 +109,24 @@ const tile=tex(256,256,(g,w,h)=>{g.fillStyle='#f3f3f1';g.fillRect(0,0,w,h);for(l
 tile.repeat.set(1/0.6,1/0.6);
 
 const M={
- wall:new THREE.MeshStandardMaterial({color:0xf3f2ef,roughness:.95}),
- B:new THREE.MeshStandardMaterial({color:0xf3f2ef,roughness:.95}), P:new THREE.MeshStandardMaterial({color:0xf6f5f2,roughness:.95}),
+ wall:new THREE.MeshStandardMaterial({color:0xf1e6d4,roughness:.95}),
+ B:new THREE.MeshStandardMaterial({color:0xf1e6d4,roughness:.95}), P:new THREE.MeshStandardMaterial({color:0xf3e9d9,roughness:.95}),
+ sage:new THREE.MeshStandardMaterial({color:0x8fa57c,roughness:.9}),
+ slat:new THREE.MeshStandardMaterial({color:0xb08758,roughness:.6}),
+ cushion:new THREE.MeshStandardMaterial({color:0x7f9361,roughness:1}), oakwood:new THREE.MeshStandardMaterial({color:0xc89f6c,roughness:.5}),
+ jute:new THREE.MeshStandardMaterial({color:0xd9c39f,roughness:1}), pale:new THREE.MeshStandardMaterial({color:0xdcdcd8,roughness:.7}),
+ sconce:new THREE.MeshStandardMaterial({color:0x4a4038,roughness:.5,metalness:.4,emissive:0x2a1a08}),
  frame:new THREE.MeshStandardMaterial({color:0x2b2e32,roughness:.4,metalness:.6}),
  frost:new THREE.MeshPhysicalMaterial({color:0xf0f3f4,roughness:.55,transmission:.6,transparent:true,opacity:.6,thickness:.01}),
  clear:new THREE.MeshPhysicalMaterial({color:0xd6e6ec,roughness:.05,metalness:0,transparent:true,opacity:.18}),
  floor:new THREE.MeshStandardMaterial({map:oak,roughness:.55}),
  ext:new THREE.MeshStandardMaterial({color:dark?0x2a2d31:0xd9d4cb,roughness:1}),
  ceil:new THREE.MeshStandardMaterial({map:tile,roughness:.95,side:THREE.DoubleSide}),
- led:new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xfffaf0,emissiveIntensity:1.6}),
- desk:new THREE.MeshStandardMaterial({color:0xf1ebe1,roughness:.45}),
+ led:new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xfff0d8,emissiveIntensity:1.7}),
+ desk:new THREE.MeshStandardMaterial({color:0xf8f7f4,roughness:.35}),
  metal:new THREE.MeshStandardMaterial({color:0x34373b,roughness:.35,metalness:.7}),
  chair:new THREE.MeshStandardMaterial({color:0x2d3136,roughness:.65}),
- sofa:new THREE.MeshStandardMaterial({color:0x8f959c,roughness:1}),
+ sofa:new THREE.MeshStandardMaterial({color:0xd8c7ad,roughness:1}),
  accent:new THREE.MeshStandardMaterial({color:0x205785,roughness:.45}),
  stone:new THREE.MeshStandardMaterial({color:0xdcd8d1,roughness:.3}),
  white:new THREE.MeshStandardMaterial({color:0xfafafa,roughness:.2}),
@@ -148,7 +153,7 @@ for(const [x1,z1,x2,z2,t] of G.walls){
     for(let i=0;i<=n;i++){const p=(vert?z1:x1)+i*L/n; vert?box(x1,p-.025,x2,p+.025,H,M.frame):box(p-.025,z1,p+.025,z2,H,M.frame);}
   } else { const m=box(x1,z1,x2,z2,H,M[t]); legendSwap.push([m,M[t],t==='B'?M.lgB:M.lgP]); }
 }
-for(const [x1,z1,x2,z2] of G.cols){ const m=box(x1,z1,x2,z2,H,M.B); legendSwap.push([m,M.B,M.lgB]); }
+for(const [x1,z1,x2,z2] of G.cols){ const m=box(x1,z1,x2,z2,H,M.sage); legendSwap.push([m,M.sage,M.lgB]); }
 for(const [x1,z1,x2,z2,s,k] of G.glazing){
   const top=k==='w'?.35:.25;
   if(s>0) box(x1,z1,x2,z2,s,M.B);
@@ -197,12 +202,87 @@ for(const [x1,z1,x2,z2] of G.fixtures.hob) box(x1,z1,x2,z2,.01,M.metal,.9);
 for(const [x1,z1,x2,z2] of G.fixtures.wc){ box(x1,z1,x2+.2,z2,.42,M.white); box(x1-.05,z1,x1+.12,z2,.85,M.white); }
 for(const [x,z] of G.plants){ add(new THREE.CylinderGeometry(.18,.14,.42,20),M.white,x,.21,z); for(let i=0;i<5;i++){ const s=add(new THREE.IcosahedronGeometry(.22+Math.random()*.1,1),M.leaf,x+(Math.random()-.5)*.3,.75+i*.18,z+(Math.random()-.5)*.3); } }
 
+// ---------- look from the reference rendering: brand wall, lounge, decor ----------
+function ctex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const P2=(x,y)=>pt(x,y);
+// brand wall on the south face of Kancelarija 1 (straight ahead from the main entrance)
+{ const [x1,z0]=P2(383.64,433.04),[x2]=P2(525.36,0), W=x2-x1, z=z0+.012, PW=W*.8;
+  const logo=ctex(2048,Math.round(2048*H/PW),(g,w,h)=>{
+    g.fillStyle='#efe3cf';g.fillRect(0,0,w,h);
+    g.fillStyle='#93a77f';g.beginPath();g.moveTo(w*.45,h);g.bezierCurveTo(w*.65,h*.9,w*.72,h*.55,w*.86,h*.42);g.bezierCurveTo(w*.95,h*.33,w*.97,h*.2,w,h*.12);g.lineTo(w,h);g.closePath();g.fill();
+    const gold='#a98448',cx=w*.42,cy=h*.27; g.strokeStyle=gold;g.lineCap='round';g.lineWidth=w*.007;
+    g.beginPath();
+    g.moveTo(cx-w*.15,cy+h*.06);g.quadraticCurveTo(cx-w*.08,cy-h*.01,cx-w*.055,cy-h*.06);
+    g.moveTo(cx+w*.15,cy+h*.06);g.quadraticCurveTo(cx+w*.08,cy-h*.01,cx+w*.055,cy-h*.06);
+    g.moveTo(cx-w*.055,cy-h*.075);g.lineTo(cx-w*.055,cy+h*.06);g.moveTo(cx+w*.055,cy-h*.075);g.lineTo(cx+w*.055,cy+h*.06);
+    g.moveTo(cx-w*.055,cy-h*.06);g.quadraticCurveTo(cx,cy+h*.03,cx+w*.055,cy-h*.06);
+    g.moveTo(cx-w*.16,cy+h*.06);g.lineTo(cx+w*.16,cy+h*.06);g.stroke();
+    g.lineWidth=w*.0025;for(let i=-3;i<=3;i++){if(!i)continue;const x=cx+i*w*.014;g.beginPath();g.moveTo(x,cy-h*.055+Math.abs(i)*h*.013);g.lineTo(x,cy+h*.06);g.stroke();}
+    g.fillStyle=gold;g.textAlign='center';g.textBaseline='middle';
+    g.font=`700 ${Math.round(w*.062)}px "Noto Serif SC","Songti SC","SimSun","Microsoft YaHei",serif`;g.fillText('金桥移民法税事务所',cx,h*.45);
+    g.font=`600 ${Math.round(w*.021)}px "Segoe UI","Noto Sans SC",sans-serif`;g.fillText('—   G O L D E N   B R I D G E   C O N S U L T I N G   —',cx,h*.535);
+  });
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(PW,H),new THREE.MeshStandardMaterial({map:logo,roughness:.9}));
+  pl.position.set(x1+PW/2,H/2,z); pl.receiveShadow=true; S.add(pl);
+  const sw=(W-PW)/14;
+  box(x1+PW,z-.01,x2,z+.005,H,M.slat,0,false);
+  for(let i=0;i<14;i++){ const sx=x1+PW+i*sw; box(sx+.006,z,sx+sw-.012,z+.045,H-.04,M.slat,0); }
+  for(let i=0;i<60;i++){ const t=i/60; add(new THREE.IcosahedronGeometry(.05+Math.random()*.05,0),M.leaf,x1+PW-.2+Math.random()*.35,H-.05-t*t*1.8,z+.08+Math.random()*.06); }
+  for(const sx of [x1+PW*.2,x1+PW*.62]) add(new THREE.CylinderGeometry(.06,.06,.04,16),M.sconce,sx,H-.06,z+.15,false);
+}
+// lounge: jute rug, round oak coffee table with orchid, green cushions
+{ const [rx,rz]=P2(462,592);
+  add(new THREE.CylinderGeometry(.95,.95,.012,48),M.jute,rx,.006,rz,false);
+  add(new THREE.CylinderGeometry(.42,.42,.035,40),M.oakwood,rx,.45,rz);
+  for(let i=0;i<4;i++){const a=i*Math.PI/2+.6; add(new THREE.CylinderGeometry(.015,.02,.44),M.metal,rx+Math.cos(a)*.3,.22,rz+Math.sin(a)*.3);}
+  add(new THREE.CylinderGeometry(.07,.06,.12,16),M.white,rx+.08,.53,rz);
+  for(let i=0;i<5;i++) add(new THREE.SphereGeometry(.045,10,8),M.white,rx+.08+(Math.random()-.5)*.1,.7+Math.random()*.08,rz+(Math.random()-.5)*.1);
+  for(const [x1,z1,x2,z2] of G.sofas){ const v=(z2-z1)>(x2-x1), n=v?2:3;
+    for(let i=0;i<n;i++){ const t=(i+.5)/n;
+      if(!v) box(x1+(x2-x1)*t-.2,z1+.2,x1+(x2-x1)*t+.2,z1+.32,.36,M.cushion,.42);
+      else box(x2-.32,z1+(z2-z1)*t-.2,x2-.2,z1+(z2-z1)*t+.2,.36,M.cushion,.42); } }
+}
+// sideboard with a coffee corner against the solid pier of the east wall
+{ const [x1,z1]=P2(505,518),[x2,z2]=P2(525.36,574);
+  box(x1,z1,x2,z2,.86,M.desk); box(x1,z1,x2,z2,.03,M.oakwood,.86);
+  box(x1+.05,z1+.08,x2-.05,z1+.5,.26,M.white,.89); box(x1+.12,z2-.48,x2-.12,z2-.3,.3,M.accent,.89);
+  add(new THREE.CylinderGeometry(.09,.07,.18,16),M.white,(x1+x2)/2,.98,(z1+z2)/2);
+  for(let i=0;i<7;i++) add(new THREE.SphereGeometry(.07,10,8),M.white,(x1+x2)/2+(Math.random()-.5)*.18,1.12+Math.random()*.08,(z1+z2)/2+(Math.random()-.5)*.18);
+}
+// two framed prints on the open-office side of the stair wall
+for(const yy of [400,470]){ const [wx,wz]=P2(204.12,yy);
+  const art=ctex(512,384,(g,w,h)=>{const sk=g.createLinearGradient(0,0,0,h);sk.addColorStop(0,'#f3d9b0');sk.addColorStop(.6,'#cfe0e6');sk.addColorStop(1,'#7aa0b0');g.fillStyle=sk;g.fillRect(0,0,w,h);
+    g.fillStyle='#5b7d8d';g.fillRect(0,h*.72,w,h*.28);g.fillStyle='#3f5d6b';for(let i=0;i<14;i++){const bw=18+Math.random()*30,bh=40+Math.random()*120;g.fillRect(i*w/14,h*.72-bh,bw,bh);}
+    g.strokeStyle='#ffffff';g.lineWidth=18;g.strokeRect(0,0,w,h);});
+  box(wx,wz-.42,wx+.03,wz+.42,.64,M.sconce,1.3);
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(.78,.58),new THREE.MeshStandardMaterial({map:art,roughness:.6})); p.rotation.y=Math.PI/2; p.position.set(wx+.035,1.62,wz); S.add(p); }
+// wall sconces on both faces of the two sage columns
+const sconceLights=[];
+for(const [x1,z1,x2,z2] of G.cols){ const cxm=(x1+x2)/2;
+  for(const [zz,dz] of [[z1-.03,-1],[z2+.03,1]]){ add(new THREE.BoxGeometry(.08,.22,.06),M.sconce,cxm,1.95,zz,false);
+    const l=new THREE.PointLight(0xffd9a0,0,3,2); l.position.set(cxm,2.05,zz+dz*.15); S.add(l); sconceLights.push(l);} }
+// desk pedestals, screens between back-to-back desks, small plants on the screens
+{ const ds=G.desks;
+  for(const [x1,z1,x2,z2] of ds){ const v=(z2-z1)>(x2-x1);
+    v?box(x1+.08,z2-.5,x2-.08,z2-.05,.6,M.white,0):box(x2-.5,z1+.08,x2-.05,z2-.08,.6,M.white,0); }
+  for(let i=0;i<ds.length;i++) for(let j=0;j<ds.length;j++){ if(i===j) continue; const a=ds[i],b=ds[j];
+    if(Math.abs(a[2]-b[0])<.03&&a[1]<b[3]-.05&&b[1]<a[3]-.05){ const x=a[2],lo=Math.max(a[1],b[1]),hi=Math.min(a[3],b[3]);
+      box(x-.012,lo+.03,x+.012,hi-.03,.34,M.pale,.75);
+      add(new THREE.CylinderGeometry(.07,.06,.12,12),M.white,x,.81,(lo+hi)/2);
+      for(let k=0;k<3;k++) add(new THREE.IcosahedronGeometry(.08,0),M.leaf,x+(Math.random()-.5)*.1,.93+k*.05,(lo+hi)/2+(Math.random()-.5)*.1); }
+    if(Math.abs(a[3]-b[1])<.03&&a[0]<b[2]-.05&&b[0]<a[2]-.05){ const z=a[3],lo=Math.max(a[0],b[0]),hi=Math.min(a[2],b[2]); box(lo+.03,z-.012,hi-.03,z+.012,.34,M.pale,.75); } }
+}
+// potted palms like the reference
+for(const [px,py] of [[300,545],[478,512],[516,446],[372,686],[212,376]]){ const [x,z]=P2(px,py);
+  add(new THREE.CylinderGeometry(.22,.17,.5,20),M.white,x,.25,z);
+  for(let i=0;i<9;i++){ const a=i/9*Math.PI*2, l=new THREE.Mesh(new THREE.ConeGeometry(.07,.9,6),M.leaf); l.position.set(x+Math.cos(a)*.18,1.0,z+Math.sin(a)*.18); l.rotation.set(Math.sin(a)*.6,0,-Math.cos(a)*.6); l.castShadow=true; S.add(l);} }
+
 // ceiling + lights
 const ceil=new THREE.Group(); S.add(ceil);
 const cg=new THREE.Mesh(new THREE.ShapeGeometry(shape),M.ceil); cg.rotation.x=Math.PI/2; cg.position.y=H; ceil.add(cg);
 for(let x=.9;x<SX-.4;x+=1.8) for(let z=.9;z<SZ-.4;z+=1.8){ const [px,pz]=[x,z]; const inStair=px<pt(194.76,0)[0]&&pz>pt(0,363.2)[1]&&pz<pt(0,569.12)[1]; const outside=px<pt(151.2,0)[0]&&pz>pt(0,569.12)[1]; if(!inStair&&!outside){ const m=box(px-.3,pz-.3,px+.3,pz+.3,.015,M.led,H-.02,false); ceil.add(m);} }
 ceil.visible=false;
-S.add(new THREE.HemisphereLight(0xffffff,0xd8d0c4,.55));
+S.add(new THREE.HemisphereLight(0xfff3e2,0xd8c8b0,.6));
 const sun=new THREE.DirectionalLight(0xfff2e0,2.2); sun.position.set(cx+9,16,cz+7); sun.target.position.set(cx,0,cz); sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096); Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12}); sun.shadow.bias=-.0005; sun.shadow.normalBias=.03; S.add(sun,sun.target);
 const roomLights=[]; for(const r of ROOMS){ const l=new THREE.PointLight(0xfff6e8,0,7,1.6); l.position.set(r.at[0],2.5,r.at[1]); S.add(l); roomLights.push(l); }
@@ -218,7 +298,7 @@ let mode='doll',yaw=0,pitch=0; const keys={};
 const press=id=>['v-doll','v-plan','v-walk'].forEach(b=>document.getElementById(b).setAttribute('aria-pressed',b===id));
 const help=t=>document.getElementById('help').textContent=t;
 const legend=on=>legendSwap.forEach(([m,a,b])=>m.material=on?b:a);
-function setMode(m){ mode=m; document.body.className=m==='walk'?'walk':m==='plan'?'plan':''; ceil.visible=m==='walk'; labWrap.style.display=m==='walk'?'none':''; ctl.enabled=m!=='walk'; roomLights.forEach(l=>l.intensity=m==='walk'?6:0); legend(m==='plan'); }
+function setMode(m){ mode=m; document.body.className=m==='walk'?'walk':m==='plan'?'plan':''; ceil.visible=m==='walk'; labWrap.style.display=m==='walk'?'none':''; ctl.enabled=m!=='walk'; roomLights.forEach(l=>l.intensity=m==='walk'?6:0); sconceLights.forEach(l=>l.intensity=m==='walk'?1.2:0); legend(m==='plan'); }
 function dollhouse(){ setMode('doll'); press('v-doll'); tween(new THREE.Vector3(cx+10,16,cz+14),new THREE.Vector3(cx,0,cz)); help('拖动旋转 · 滚轮/双指缩放 · 右键拖动平移。点下面的房间名可以直接走进去。'); }
 function plan(){ setMode('plan'); press('v-plan'); tween(new THREE.Vector3(cx,26,cz+.01),new THREE.Vector3(cx,0,cz)); help('平面：墙体颜色同图纸图例，紫红数字是图纸上标注的尺寸（厘米）。'); }
 function walk(eye){ setMode('walk'); press('v-walk'); const [x,z,deg]=eye||ROOMS[0].eye; yaw=deg*Math.PI/180; pitch=-.06; const to=new THREE.Vector3(x,1.6,z); tween(to,to.clone().add(dirV())); help('走进去：W/S 或 ↑↓ 前后走，A/D 或 ←→ 转身，拖动画面看四周。手机用右下角按钮。'); }
